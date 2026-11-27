@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProjects } from "@/lib/projects-db";
 import ProjectCard from "@/components/ProjectCard";
+
+export const metadata: Metadata = {
+  title: "Open Source Projects",
+  description:
+    "Explore open-source software projects and web applications in Armando Fernandez's portfolio.",
+};
 
 async function OpenSourceContent() {
   const projects = await getProjects("opensource");

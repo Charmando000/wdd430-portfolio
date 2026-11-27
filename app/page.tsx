@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import ProjectList from "@/components/ProjectList";
+
+export const metadata: Metadata = {
+  description:
+    "Welcome to Armando Fernandez's portfolio. Explore selected software development projects and technologies.",
+};
 
 const projects = [
   {

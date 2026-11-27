@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { auth } from "@/auth";
 import { ProjectFormSchema, type ProjectFormData } from "@/lib/project-schema";
 import {
   insertProject,
@@ -42,6 +43,12 @@ export async function createProject(
   _previousState: ProjectActionState,
   formData: FormData
 ): Promise<ProjectActionState> {
+  const session = await auth();
+
+  if (!session?.user) {
+    return { message: "You must sign in before creating a project." };
+  }
+
   const validatedFields = ProjectFormSchema.safeParse(
     getProjectFormData(formData)
   );
@@ -57,9 +64,7 @@ export async function createProject(
     await insertProject(validatedFields.data);
   } catch (error) {
     console.error("Error creating project:", error);
-    return {
-      message: "Failed to create project. Please try again later.",
-    };
+    return { message: "Failed to create project. Please try again later." };
   }
 
   revalidateProjectPages();
@@ -71,6 +76,12 @@ export async function updateProject(
   _previousState: ProjectActionState,
   formData: FormData
 ): Promise<ProjectActionState> {
+  const session = await auth();
+
+  if (!session?.user) {
+    return { message: "You must sign in before editing a project." };
+  }
+
   if (!Number.isSafeInteger(id) || id < 1) {
     return { message: "Invalid project ID." };
   }
@@ -90,9 +101,7 @@ export async function updateProject(
     await updateProjectRecord(id, validatedFields.data);
   } catch (error) {
     console.error("Error updating project:", error);
-    return {
-      message: "Failed to update project. Please try again later.",
-    };
+    return { message: "Failed to update project. Please try again later." };
   }
 
   revalidateProjectPages();
@@ -100,6 +109,12 @@ export async function updateProject(
 }
 
 export async function deleteProject(formData: FormData): Promise<void> {
+  const session = await auth();
+
+  if (!session?.user) {
+    throw new Error("You must sign in before deleting a project.");
+  }
+
   const id = Number(formData.get("id"));
 
   if (!Number.isSafeInteger(id) || id < 1) {

@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { getProjects } from "@/lib/projects-db";
 import ProjectCard from "@/components/ProjectCard";
+
+export const metadata: Metadata = {
+  title: "School Projects",
+  description:
+    "View academic web development and software projects created by Armando Fernandez while studying software development.",
+};
 
 async function SchoolProjectsContent() {
   const projects = await getProjects("school");

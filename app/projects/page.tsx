@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import Link from "next/link";
 import { getPaginatedProjects } from "@/lib/projects-db";
 import ProjectSearch from "@/components/ProjectSearch";
 import Pagination from "@/components/Pagination";
 import ProjectCard from "@/components/ProjectCard";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Browse the software development projects in Armando Fernandez's portfolio, including searchable project details and technologies.",
+};
 
 interface ProjectsPageProps {
   searchParams: Promise<{

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import SkillCard from "@/components/SkillCard";
+
+export const metadata: Metadata = {
+  title: "About Me",
+  description:
+    "Learn about Armando Fernandez, a software development student interested in web development, full-stack applications, React, and Next.js.",
+};
 
 export default function About() {
   return (
